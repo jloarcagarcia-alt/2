@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222 20% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 20% 12%;
+    --muted: 210 20% 96%;
+    --muted-foreground: 215 14% 42%;
+    --primary: 199 42% 32%;
+    --primary-foreground: 0 0% 100%;
+    /* 214 16% 58% (no 88%) — el valor original solo daba 1.33:1 de contraste
+       contra el fondo, muy por debajo del mínimo 3:1 que exige WCAG 1.4.11
+       para bordes que delimitan componentes interactivos (inputs, selects). */
+    --border: 214 16% 58%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 210 24% 8%;
+    --foreground: 210 20% 92%;
+    --card: 210 22% 11%;
+    --card-foreground: 210 20% 92%;
+    --muted: 210 18% 16%;
+    --muted-foreground: 215 12% 65%;
+    --primary: 199 40% 62%;
+    --primary-foreground: 210 24% 8%;
+    /* 210 16% 42% (no 20%) — mismo ajuste WCAG 1.4.11 que en modo claro. */
+    --border: 210 16% 42%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
